@@ -4,7 +4,7 @@
 
 Puedes consultar las capturas y evidencias completas del proyecto en este documento:
 
-[Ver evidencias en PDF](capturas.pdf)
+[Ver evidencias en PDF](evidencias/capturas.pdf)
 
 Esta es la continuación del proyecto del módulo de **Node.js y Express**. La primera versión guardaba las bicicletas en memoria y se perdían al reiniciar el servidor. Ahora los datos se guardan en una base **MongoDB local** usando **Mongoose**, y además agregué tests con **Jasmine** para el modelo y para la API.
 
@@ -113,31 +113,15 @@ npm test
 Son 13 tests en total, 6 del modelo y 7 de la API. Todos pasan.
 
 Los tests no usan la base `red_bicicletas`, usan otra llamada `testdb`, y limpian la colección después de cada test. Así no me borran las bicis que creo yo a mano. Para los tests de la API el servidor se levanta dentro del mismo test en el puerto 3001, entonces no hace falta tener la app corriendo aparte.
-
-![npm test](evidencias/01_npm_test.png)
-
 ## Pruebas con Postman
 
 Probé los cuatro endpoints con la colección **Red Bicicletas** (está exportada en `postman/`). Creé varias bicis con el POST, listé con el GET, cambié una con el PUT y la borré con el DELETE.
-
-![Postman GET](evidencias/02_postman_get.png)
-![Postman POST](evidencias/03_postman_post.png)
-![Postman PUT](evidencias/04_postman_put.png)
-![Postman DELETE](evidencias/05_postman_delete.png)
-
 ## MongoDB Compass
 
 Desde Compass, conectado a `127.0.0.1:27017`, se ven las bases `red_bicicletas` (la de la app) y `testdb` (la de los tests), y los documentos que se crearon desde Postman.
-
-![Compass bases](evidencias/06_compass_bases.png)
-![Compass documentos](evidencias/07_compass_documentos.png)
-
 ## El mapa
 
 El mapa y la lista lateral ahora se llenan con lo que hay guardado en Mongo.
-
-![Mapa](evidencias/08_mapa.png)
-
 ## Notas
 
 - Este proyecto está en un repositorio aparte del anterior (`red_bicicletas`) para no modificar la entrega pasada.
