@@ -58,7 +58,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"id\": 3, \"color\": \"verde\", \"modelo\": \"urbana\", \"lat\": 14.07, \"lng\": -87.19 }",
+          "raw": "{ \"code\": 3, \"color\": \"verde\", \"modelo\": \"urbana\", \"lat\": 14.07, \"lng\": -87.19 }",
           "options": {
             "raw": {
               "language": "json"
@@ -89,7 +89,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"id\": 3, \"color\": \"negro\", \"modelo\": \"montaña\", \"lat\": 14.08, \"lng\": -87.18 }",
+          "raw": "{ \"code\": 3, \"color\": \"negro\", \"modelo\": \"montaña\", \"lat\": 14.08, \"lng\": -87.18 }",
           "options": {
             "raw": {
               "language": "json"
@@ -119,7 +119,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{ \"id\": 3 }",
+          "raw": "{ \"code\": 3 }",
           "options": {
             "raw": {
               "language": "json"

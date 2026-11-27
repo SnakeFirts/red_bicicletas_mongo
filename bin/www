@@ -7,6 +7,16 @@
 var app = require('../app');
 var debug = require('debug')('red-bicicletas:server');
 var http = require('http');
+var mongoose = require('mongoose');
+
+/**
+ * Conexión a la base local de MongoDB (red_bicicletas).
+ */
+
+var mongoURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/red_bicicletas';
+mongoose.connect(mongoURI)
+  .then(function () { console.log('Conectado a MongoDB: ' + mongoURI); })
+  .catch(function (err) { console.error('Error al conectar con MongoDB:', err.message); });
 
 /**
  * Get port from environment and store in Express.

@@ -1,32 +1,43 @@
-var Bicicleta = function (id, color, modelo, ubicacion) {
-  this.id = id;
-  this.color = color;
-  this.modelo = modelo;
-  this.ubicacion = ubicacion;
+var mongoose = require('mongoose');
+var Schema = mongoose.Schema;
+
+var bicicletaSchema = new Schema({
+  code: Number,
+  color: String,
+  modelo: String,
+  ubicacion: {
+    type: [Number],
+    index: { type: '2dsphere', sparse: true }
+  }
+});
+
+bicicletaSchema.statics.createInstance = function (code, color, modelo, ubicacion) {
+  return new this({
+    code: code,
+    color: color,
+    modelo: modelo,
+    ubicacion: ubicacion
+  });
 };
 
-Bicicleta.prototype.toString = function () {
-  return 'id: ' + this.id + ' | color: ' + this.color;
+bicicletaSchema.methods.toString = function () {
+  return 'code: ' + this.code + ' | color: ' + this.color;
 };
 
-Bicicleta.allBicis = [];
-
-Bicicleta.add = function (aBici) {
-  Bicicleta.allBicis.push(aBici);
+bicicletaSchema.statics.allBicis = function () {
+  return this.find({});
 };
 
-Bicicleta.findById = function (aBiciId) {
-  var aBici = Bicicleta.allBicis.find(function (x) { return x.id == aBiciId; });
-  if (aBici) return aBici;
-  throw new Error('No existe una bicicleta con el id ' + aBiciId);
+bicicletaSchema.statics.add = function (aBici) {
+  return this.create(aBici);
 };
 
-Bicicleta.removeById = function (aBiciId) {
-  Bicicleta.findById(aBiciId);
-  Bicicleta.allBicis = Bicicleta.allBicis.filter(function (x) { return x.id != aBiciId; });
+bicicletaSchema.statics.findByCode = function (aCode) {
+  return this.findOne({ code: aCode });
 };
 
-Bicicleta.add(new Bicicleta(1, 'rojo', 'urbana', [14.0723, -87.1921]));
-Bicicleta.add(new Bicicleta(2, 'azul', 'montaña', [14.0780, -87.1850]));
+bicicletaSchema.statics.removeByCode = function (aCode) {
+  return this.deleteOne({ code: aCode });
+};
 
-module.exports = Bicicleta;
+module.exports = mongoose.model('Bicicleta', bicicletaSchema);

@@ -10,13 +10,13 @@ fetch('/api/bicicletas')
   .then(function (res) { return res.json(); })
   .then(function (data) {
     data.bicicletas.forEach(function (bici) {
-      var marcador = L.marker(bici.ubicacion, { title: 'Bici ' + bici.id })
+      var marcador = L.marker(bici.ubicacion, { title: 'Bici ' + bici.code })
         .addTo(map)
-        .bindPopup('Bici ' + bici.id + '<br>Color: ' + bici.color + '<br>Modelo: ' + bici.modelo);
+        .bindPopup('Bici ' + bici.code + '<br>Color: ' + bici.color + '<br>Modelo: ' + bici.modelo);
 
       // item de la lista lateral
       var item = document.createElement('li');
-      item.textContent = 'Bici ' + bici.id + ' - ' + bici.color + ' - ' + bici.modelo;
+      item.textContent = 'Bici ' + bici.code + ' - ' + bici.color + ' - ' + bici.modelo;
       item.addEventListener('click', function () {
         map.flyTo(bici.ubicacion, 16);
         marcador.openPopup();
